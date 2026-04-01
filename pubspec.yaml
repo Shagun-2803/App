@@ -1,0 +1,53 @@
+name: valorian_ev
+description: Team Valorian Smart EV Mobile App
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  provider: ^6.1.1
+
+  # BLE communication with ESP32
+  flutter_blue_plus: ^1.31.7          # TODO: Used in BleService to connect to ESP32
+
+  # REST API communication with FastAPI backend
+  http: ^1.1.0                         # TODO: Used in ApiService for remote data
+
+  # Maps (no API key needed)
+  flutter_map: ^6.1.0
+  latlong2: ^0.9.0
+
+  # Local storage (theme, last known data)
+  shared_preferences: ^2.2.2
+
+  # Push notifications (FIXED VERSIONS - THIS SOLVES COMPILATION ERROR)
+  firebase_messaging: ^15.0.3          # ↑ Updated from 14.7.9
+  firebase_core: ^3.6.0                # ↑ ADD THIS (required for Firebase)
+  flutter_local_notifications: ^17.2.2 # ↑ Updated from 16.3.0 (fixes bigLargeIcon bug)
+
+  # JSON serialization
+  json_annotation: ^4.8.1
+
+  # Shimmer loading effect
+  shimmer: ^3.0.0
+
+  # Google Fonts (Orbitron + Rajdhani)
+  google_fonts: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.6
+  json_serializable: ^6.7.1
+
+flutter:
+  uses-material-design: true
+  assets:
+  #- assets/images/
